@@ -37,10 +37,11 @@ public abstract class AbstractConverterWebController {
 			return getConverter().executeConversion(file);
 		} catch (Exception e) {
 			String errorMessage = String.format("Błąd podczas konwertowania pliku: %s", e.getMessage());
-			log.error(errorMessage);
 			if (e instanceof BadRequestException) {
+				log.warn(errorMessage);
 				response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
 			} else {
+				log.error(errorMessage);
 				response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
 			}
 			model.addAttribute(RESULT, errorMessage);
