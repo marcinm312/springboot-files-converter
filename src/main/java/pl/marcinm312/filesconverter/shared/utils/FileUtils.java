@@ -91,7 +91,7 @@ public class FileUtils {
 		if (unzippedFiles.isEmpty()) {
 			String errorMessage = String.format("Plik ZIP musi zawierać przynajmniej jeden plik o następującym rozszerzeniu: %s",
 					String.join(", ", allowedExtensionsToUnzip));
-			log.error(errorMessage);
+			log.warn(errorMessage);
 			throw new BadRequestException(errorMessage);
 		}
 
@@ -179,7 +179,7 @@ public class FileUtils {
 			return fileName;
 		} else {
 			String errorMessage = String.format("File %s is outside extraction target directory", fileName);
-			log.error(errorMessage);
+			log.warn(errorMessage);
 			throw new BadRequestException(errorMessage);
 		}
 	}
@@ -193,7 +193,7 @@ public class FileUtils {
 
 		if (file == null || file.isEmpty()) {
 			String errorMessage = "Nie wybrano pliku";
-			log.error(errorMessage);
+			log.warn(errorMessage);
 			throw new BadRequestException(errorMessage);
 		}
 
@@ -203,7 +203,7 @@ public class FileUtils {
 		if (!allowedExtensions.contains(extension)) {
 			String errorMessage = String.format("Nieprawidłowy format pliku. Dozwolone rozszerzenia: %s",
 					String.join(", ", allowedExtensions));
-			log.error(errorMessage);
+			log.warn(errorMessage);
 			throw new BadRequestException(errorMessage);
 		}
 	}
